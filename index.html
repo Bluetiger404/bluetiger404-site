@@ -1140,7 +1140,12 @@
           desc: document.getElementById('projDesc').value.trim()
         });
         saveState();
-        document.getElementById('globalSearchInput').addEventListener('input', renderSearch);
+        renderAll();
+        e.target.reset();
+        showToast('Project added');
+      });
+
+      document.getElementById('globalSearchInput').addEventListener('input', renderSearch);
       document.querySelectorAll('.quick-q').forEach(btn => {
         btn.addEventListener('click', () => {
           document.getElementById('globalSearchInput').value = btn.dataset.quickQ;
@@ -1157,7 +1162,11 @@
         if (!email) return;
         if (!state.subscribers.includes(email)) state.subscribers.push(email);
         saveState();
-  
+        renderAll();
+        e.target.reset();
+        showToast('Subscribed locally: ' + email);
+      });
+
       // ==================== WEB AUDIO SOUND LAB ENGINE ====================
       let audioCtx = null;
       let activeNoiseNode = null;
@@ -1606,15 +1615,6 @@
       renderNowSlide();
       renderNowAndWall();
       drawGameFrame();
-      renderAll();
-        e.target.reset();
-        showToast('Subscribed locally: ' + email);
-      });
-
-      renderAll();
-        e.target.reset();
-        showToast('Project added');
-      });
 
       document.querySelectorAll('.proj-filter').forEach(btn => {
         btn.addEventListener('click', () => {
