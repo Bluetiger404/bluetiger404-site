@@ -1,0 +1,39 @@
+name: Gemini Auto-Update Site
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  gemini-update:
+    if: >-
+      github.actor == 'Bluetiger404' &&
+      ((github.event_name == 'issues' && contains(github.event.issue.body, '@gemini-cli')) ||
+       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@gemini-cli')))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Run Gemini CLI
+        uses: google-github-actions/run-gemini-cli@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: |
+            You are updating the bluetiger404 website (index.html) in this repo.
+            Only owner Bluetiger404 can trigger this workflow.
+            Request from issue/comment:
+            ${{ github.event.comment.body || github.event.issue.body }}
+
+            Instructions:
+            1. Read index.html and make the requested edit cleanly while keeping the Ice & Fire dark theme and existing features intact.
+            2. Run git config user.name "gemini-cli" && git config user.email "gemini-cli@users.noreply.github.com", then commit and push your changes directly to main so Cloudflare Pages auto-deploys.
+            3. Comment back on issue #${{ github.event.issue.number }} summarizing what you changed.
