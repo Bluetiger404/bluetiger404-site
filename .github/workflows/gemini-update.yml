@@ -21,7 +21,9 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Run Gemini CLI
+      - name: Run Gemini CLI (Primary)
+        id: gemini_primary
+        continue-on-error: true
         uses: google-github-actions/run-gemini-cli@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -29,6 +31,28 @@ jobs:
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: 'gemini-2.5-flash'
+          prompt: |
+            You are updating the bluetiger404 website (index.html) in this repo.
+            Only owner Bluetiger404 can trigger this workflow.
+            Request from issue/comment:
+            ${{ github.event.comment.body || github.event.issue.body }}
+
+            Instructions:
+            1. Read index.html and make the requested edit cleanly while keeping the Ice & Fire dark theme and existing features intact.
+            2. Run git config user.name "gemini-cli" && git config user.email "gemini-cli@users.noreply.github.com", then commit and push your changes directly to main so Cloudflare Pages auto-deploys.
+            3. Comment back on issue #${{ github.event.issue.number }} summarizing what you changed.
+
+      - name: Run Gemini CLI (Fallback)
+        if: steps.gemini_primary.outcome == 'failure'
+        uses: google-github-actions/run-gemini-cli@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: 'gemini-2.5-flash-lite'
           prompt: |
             You are updating the bluetiger404 website (index.html) in this repo.
             Only owner Bluetiger404 can trigger this workflow.
