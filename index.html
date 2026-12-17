@@ -140,18 +140,22 @@
       </button>
 
       <!-- Desktop Nav -->
-      <nav class="hidden items-center gap-1.5 md:flex" aria-label="Main navigation">
-        <button type="button" data-nav="home" class="nav-btn active rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-cyan-300">Home</button>
-        <button type="button" data-nav="search" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-cyan-300">Search</button>
-        <button type="button" data-nav="projects" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-cyan-300">Agentic Hub</button>
-        <button type="button" data-nav="diary" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-cyan-300">Diary</button>
-        <button type="button" data-nav="links" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-cyan-300">Links &amp; News</button>
-        <button type="button" data-nav="offline" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-orange-300">Offline Vault</button>
-        <button type="button" data-nav="sound" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-cyan-300">Sound Lab</button>
-        <button type="button" data-nav="tools" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-orange-300">Toys &amp; Tools</button>
-        <button type="button" data-nav="404" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-orange-400/90 transition hover:text-orange-300">404</button>
-        <button type="button" data-nav="about" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-sky-300">About</button>
-        <button type="button" data-nav="privacy" class="nav-btn rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:text-sky-300">Privacy</button>
+      <nav class="hidden flex-wrap items-center justify-end gap-1 md:flex" aria-label="Main navigation">
+        <button type="button" data-nav="home" class="nav-btn active rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-cyan-300 lg:text-sm">Home</button>
+        <button type="button" data-nav="search" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-cyan-300 lg:text-sm">Search</button>
+        <button type="button" data-nav="glo" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-orange-300 transition hover:text-orange-200 lg:text-sm">Good Looking Out</button>
+        <button type="button" data-nav="links" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-cyan-300 lg:text-sm">Links</button>
+        <button type="button" data-nav="offline" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-orange-300 lg:text-sm">Vault</button>
+        <button type="button" data-nav="sound" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-cyan-300 lg:text-sm">Sound</button>
+        <button type="button" data-nav="watch" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-cyan-300 lg:text-sm">Watch</button>
+        <button type="button" data-nav="shop" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-orange-300 lg:text-sm">Shop</button>
+        <button type="button" data-nav="tools" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-orange-300 lg:text-sm">Tools</button>
+        <button type="button" data-nav="404" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-orange-400/90 transition hover:text-orange-300 lg:text-sm">404</button>
+        <button type="button" data-nav="about" class="nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:text-sky-300 lg:text-sm">About</button>
+        <button type="button" data-nav="owner" class="owner-only hidden nav-btn rounded-lg border border-orange-500/40 bg-orange-500/10 px-2.5 py-1.5 text-xs font-bold text-orange-300 transition hover:bg-orange-500/20">Owner Hub</button>
+        <button type="button" data-nav="projects" class="owner-only hidden nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-orange-200 transition hover:text-orange-100">Agentic</button>
+        <button type="button" data-nav="diary" class="owner-only hidden nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-orange-200 transition hover:text-orange-100">Diary</button>
+        <button type="button" id="siteModeToggle" class="ml-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-200 transition hover:bg-cyan-500/20" title="Switch between Guest/Public and Owner view (UI preview)">Public</button>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -169,21 +173,34 @@
 
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-sky-500/20 bg-black/95 px-4 py-3 md:hidden">
+      <div class="mb-2.5 flex items-center justify-between rounded-xl border border-slate-800 bg-black/80 px-3 py-2">
+        <span class="text-xs text-slate-400">View Mode (UI Preview):</span>
+        <button type="button" id="mobileModeToggle" class="rounded-full border border-cyan-400/40 bg-cyan-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-200">Public</button>
+      </div>
       <div class="grid grid-cols-2 gap-2">
         <button type="button" data-nav="home" class="nav-btn active rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-slate-200">Home</button>
         <button type="button" data-nav="search" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-cyan-300">Quick Search</button>
-        <button type="button" data-nav="projects" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-slate-200">Agentic Hub</button>
-        <button type="button" data-nav="diary" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-slate-200">Diary</button>
+        <button type="button" data-nav="glo" class="col-span-2 nav-btn rounded-lg border border-orange-500/40 bg-orange-500/10 px-3 py-2 text-left text-sm font-bold text-orange-300">Good Looking Out (3 Sections)</button>
         <button type="button" data-nav="links" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-slate-200">Links &amp; News</button>
         <button type="button" data-nav="offline" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-orange-300">Offline Vault</button>
         <button type="button" data-nav="sound" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-cyan-300">Sound Lab</button>
+        <button type="button" data-nav="watch" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-sky-300">Watch Hub</button>
+        <button type="button" data-nav="shop" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-orange-300">Shop &amp; POD</button>
         <button type="button" data-nav="tools" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-orange-300">Toys &amp; Tools</button>
         <button type="button" data-nav="404" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-orange-400">404 Game</button>
         <button type="button" data-nav="about" class="nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-slate-200">About</button>
         <button type="button" data-nav="privacy" class="col-span-2 nav-btn rounded-lg border border-slate-800 px-3 py-2 text-left text-sm font-medium text-slate-400">Privacy Policy</button>
+        <button type="button" data-nav="owner" class="owner-only hidden col-span-2 nav-btn rounded-lg border border-orange-500/50 bg-orange-500/15 px-3 py-2 text-left text-sm font-bold text-orange-300">Owner Hub (Private)</button>
+        <button type="button" data-nav="projects" class="owner-only hidden nav-btn rounded-lg border border-orange-500/30 px-3 py-2 text-left text-sm font-medium text-orange-200">Agentic Hub</button>
+        <button type="button" data-nav="diary" class="owner-only hidden nav-btn rounded-lg border border-orange-500/30 px-3 py-2 text-left text-sm font-medium text-orange-200">Diary</button>
       </div>
     </div>
   </header>
+
+  <!-- Owner Mode Notice Bar (only visible when toggled to Owner view) -->
+  <div id="ownerModeBanner" class="hidden border-b border-orange-500/30 bg-orange-950/50 px-4 py-1.5 text-center text-[11px] font-semibold text-orange-200">
+    OWNER VIEW (UI Preview Only) — Private pages unlocked in this browser. Server-side lock (Cloudflare Access) will be wired in later.
+  </div>
 
   <!-- Main Content -->
   <main class="mx-auto max-w-6xl px-4 pb-20 pt-6">
@@ -232,6 +249,15 @@
               </button>
               <button type="button" data-nav="sound" class="rounded-xl border border-orange-400/40 bg-orange-500/10 px-4 py-2.5 text-sm font-semibold text-orange-200 transition hover:bg-orange-500/20">
                 Sound Lab &amp; 8-Bit
+              </button>
+              <button type="button" data-nav="watch" class="rounded-xl border border-sky-400/40 bg-sky-500/10 px-4 py-2.5 text-sm font-semibold text-sky-200 transition hover:bg-sky-500/20">
+                Watch Hub
+              </button>
+              <button type="button" data-nav="shop" class="rounded-xl border border-orange-400/40 bg-orange-500/10 px-4 py-2.5 text-sm font-semibold text-orange-200 transition hover:bg-orange-500/20">
+                Shop &amp; POD
+              </button>
+              <button type="button" data-nav="glo" class="rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/20">
+                Good Looking Out
               </button>
             </div>
           </div>
@@ -438,14 +464,21 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-lg font-bold text-white">Mini Synth Piano</h3>
-              <p class="text-xs text-slate-400">Tap keys to play (C4 – C5)</p>
+              <p class="text-xs text-slate-400">Tap keys to play (<span id="pianoRangeLabel">C4 – C5</span>)</p>
             </div>
-            <select id="pianoWave" class="rounded-lg border border-slate-700 bg-black/80 px-2.5 py-1.5 text-xs text-cyan-200 focus:border-cyan-400 focus:outline-none">
+            <div class="flex gap-2">
+              <select id="pianoOctave" class="rounded-lg border border-slate-700 bg-black/80 px-2.5 py-1.5 text-xs text-orange-200 focus:border-orange-400 focus:outline-none">
+                <option value="0.5">Octave 3 (Bass)</option>
+                <option value="1" selected>Octave 4 (Mid)</option>
+                <option value="2">Octave 5 (High)</option>
+              </select>
+              <select id="pianoWave" class="rounded-lg border border-slate-700 bg-black/80 px-2.5 py-1.5 text-xs text-cyan-200 focus:border-cyan-400 focus:outline-none">
               <option value="square">Square (8-Bit)</option>
               <option value="triangle">Triangle (Warm)</option>
               <option value="sine">Sine (Pure)</option>
               <option value="sawtooth">Sawtooth (Synth)</option>
-            </select>
+              </select>
+            </div>
           </div>
           <div id="pianoKeys" class="grid grid-cols-8 gap-1.5 pt-2">
             <button type="button" data-note="261.63" data-label="C4" class="piano-key h-28 rounded-xl border border-sky-400/30 bg-slate-100 text-xs font-bold text-slate-900 shadow transition active:scale-95 active:bg-cyan-300 flex items-end justify-center pb-2">C4</button>
@@ -507,7 +540,13 @@
             <button type="button" data-sfx="pink" class="sfx-btn rounded-xl border border-slate-700 bg-black/70 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-cyan-400">Pink Noise</button>
             <button type="button" data-sfx="laser" class="sfx-btn rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20">8-Bit Laser</button>
             <button type="button" data-sfx="powerup" class="sfx-btn rounded-xl border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-200 hover:bg-orange-500/20">Power-Up</button>
+            <button type="button" data-sfx="brown" class="sfx-btn rounded-xl border border-slate-700 bg-black/70 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-cyan-400">Brown Noise</button>
             <button type="button" data-sfx="siren" class="sfx-btn rounded-xl border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-200 hover:bg-orange-500/20">Alert Siren</button>
+            <button type="button" data-sfx="coin" class="sfx-btn rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20">8-Bit Coin</button>
+            <button type="button" data-sfx="kick" class="sfx-btn rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/20">Drum Kick</button>
+            <button type="button" data-sfx="snare" class="sfx-btn rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/20">Snare</button>
+            <button type="button" data-sfx="hihat" class="sfx-btn rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-500/20">Hi-Hat</button>
+            <button type="button" data-sfx="boom" class="sfx-btn rounded-xl border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 text-xs font-semibold text-orange-200 hover:bg-orange-500/20">8-Bit Boom</button>
           </div>
         </div>
       </div>
@@ -527,6 +566,10 @@
             <select id="chipTrack" class="rounded-xl border border-slate-700 bg-black/80 px-3 py-2 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none">
               <option value="jingle">Jingle Bells (8-Bit Holiday)</option>
               <option value="deck">Deck the Halls (8-Bit Holiday)</option>
+              <option value="wish">We Wish You a Merry Christmas (8-Bit)</option>
+              <option value="silent">Silent Night (8-Bit)</option>
+              <option value="joy">Joy to the World (8-Bit)</option>
+              <option value="carol">Carol of the Bells (8-Bit)</option>
               <option value="tiger">Cyber Tiger Theme (8-Bit Loop)</option>
             </select>
             <div class="flex items-center gap-2">
@@ -563,6 +606,14 @@
             <a href="https://archive.org/details/audio" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sky-500/25 bg-black/60 p-3 text-xs transition hover:border-cyan-400">
               <strong class="block text-cyan-300">Internet Archive Audio ↗</strong>
               <span class="text-slate-400">Vintage radio, soundboards &amp; public-domain audio.</span>
+            </a>
+            <a href="https://mixkit.co/free-sound-effects/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sky-500/25 bg-black/60 p-3 text-xs transition hover:border-cyan-400">
+              <strong class="block text-orange-300">Mixkit Free SFX ↗</strong>
+              <span class="text-slate-400">Royalty-free transitions, arcade &amp; ambient effects.</span>
+            </a>
+            <a href="https://99sounds.org/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sky-500/25 bg-black/60 p-3 text-xs transition hover:border-cyan-400">
+              <strong class="block text-sky-300">99Sounds Free Packs ↗</strong>
+              <span class="text-slate-400">Pro synth textures, cinematic &amp; drum sample packs.</span>
             </a>
           </div>
         </div>
@@ -630,6 +681,45 @@
           <span id="pomoDisplay" class="font-mono text-2xl font-black text-cyan-300">25:00</span>
           <button type="button" id="pomoStartBtn" class="rounded-xl bg-cyan-400 px-4 py-2 text-xs font-bold text-black">Start</button>
           <button type="button" id="pomoResetBtn" class="rounded-xl border border-slate-700 bg-black/70 px-3 py-2 text-xs font-semibold text-slate-300">Reset</button>
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <!-- Toy 4: Reflex / Reaction Time Tester -->
+        <div class="glass-panel rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white">Reflex Timer</h3>
+            <span class="text-xs text-orange-300">Best: <strong id="reflexBest">--</strong></span>
+          </div>
+          <button type="button" id="reflexPad" class="w-full rounded-xl border border-sky-500/40 bg-slate-900/90 py-8 text-sm font-bold text-cyan-200 transition">Tap to Start Reflex Test</button>
+          <p id="reflexStatus" class="text-xs text-slate-400">Wait for aqua flash, then tap fast.</p>
+        </div>
+
+        <!-- Toy 5: Dice & Decision Roller -->
+        <div class="glass-panel-orange rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white">Dice &amp; Coin Roller</h3>
+            <span id="diceResult" class="font-mono text-lg font-black text-cyan-300">--</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-die="2" class="die-btn rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1.5 text-xs font-bold text-orange-300">Coin</button>
+            <button type="button" data-die="6" class="die-btn rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1.5 text-xs font-bold text-cyan-300">d6</button>
+            <button type="button" data-die="10" class="die-btn rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1.5 text-xs font-bold text-cyan-300">d10</button>
+            <button type="button" data-die="20" class="die-btn rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1.5 text-xs font-bold text-sky-300">d20</button>
+            <button type="button" data-die="100" class="die-btn rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1.5 text-xs font-bold text-sky-300">d100</button>
+          </div>
+          <p id="diceLog" class="text-xs text-slate-400">Tap any die or coin flip.</p>
+        </div>
+
+        <!-- Toy 6: Offline Base64 & SHA-256 Hasher -->
+        <div class="glass-panel rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-bold text-white">Base64 &amp; SHA-256 Tool</h3>
+          <input type="text" id="cryptoInput" placeholder="Text to encode or hash..." class="w-full rounded-xl border border-slate-700 bg-black/80 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          <div class="flex gap-2">
+            <button type="button" id="b64EncBtn" class="rounded-lg bg-cyan-400 px-3 py-1.5 text-xs font-bold text-black">Base64</button>
+            <button type="button" id="sha256Btn" class="rounded-lg border border-orange-500/40 bg-orange-500/15 px-3 py-1.5 text-xs font-bold text-orange-300">SHA-256</button>
+          </div>
+          <div id="cryptoOutput" class="break-all rounded-xl border border-slate-800 bg-black/80 p-2.5 font-mono text-[11px] text-sky-300">Output appears here...</div>
         </div>
       </div>
     </section>
@@ -790,6 +880,275 @@
     </section>
 
     <!-- ==================== ABOUT VIEW ==================== -->
+    
+    <!-- ==================== WATCH ENTHUSIAST HUB VIEW (PUBLIC) ==================== -->
+    <section id="view-watch" class="view-section hidden space-y-6">
+      <div class="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="space-y-3 lg:col-span-6">
+            <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+              Wear OS • Public Watch Resource Hub
+            </span>
+            <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+              Watch <span class="tiger-gradient-text">Enthusiast Hub</span>
+            </h2>
+            <p class="text-sm leading-relaxed text-slate-300">
+              Minimalist, wrist-ready hub for smartwatch setups—Samsung Internet Browser links, Wear OS watch-face tools, and clean mobile-first bookmarks designed to open easily on a circular screen.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-4 py-2 text-xs font-bold text-black">Samsung Internet Browser ↗</a>
+              <a href="https://developer.samsung.com/watch-face-studio/overview.html" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-orange-400/40 bg-orange-500/10 px-4 py-2 text-xs font-semibold text-orange-200">Watch Face Studio ↗</a>
+            </div>
+          </div>
+
+          <!-- Minimalist Spotlight-Faded Circular Watch Graphic with Dead-Center Uniform Live Clock -->
+          <div class="flex items-center justify-center lg:col-span-6">
+            <div class="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-[360px]">
+              <img
+                src="images/pixel-watch-v2.jpg"
+                alt="Minimalist spotlight smartwatch"
+                class="blend-black h-full w-full rounded-full object-contain select-none"
+              />
+              <!-- Dead-center dial container that scales identically across all viewports -->
+              <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <div class="flex aspect-square w-[54%] flex-col items-center justify-center rounded-full text-center">
+                  <div id="watchLiveTime" style="font-size: clamp(1.35rem, 4.5vw, 2.1rem);" class="font-mono font-black leading-none tracking-tight text-cyan-200 drop-shadow-[0_0_12px_rgba(0,245,212,0.5)]">--:--</div>
+                  <div id="watchLiveSec" style="font-size: clamp(0.62rem, 1.5vw, 0.78rem);" class="mt-1.5 font-mono font-bold tracking-[0.22em] text-orange-300">--</div>
+                  <div id="watchLiveDate" style="font-size: clamp(0.58rem, 1.4vw, 0.72rem);" class="mt-1 font-semibold uppercase tracking-widest text-slate-400">---</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="glass-panel rounded-2xl p-5 space-y-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Browser &amp; Web on Wrist</span>
+          <h3 class="text-lg font-bold text-white">Samsung Internet for Wear OS</h3>
+          <p class="text-xs leading-relaxed text-slate-300">Mobile-friendly quick bookmarks designed so you can jump straight into reference pages from your watch browser without typing long URLs.</p>
+          <div class="flex flex-col gap-1.5 pt-1 text-xs">
+            <a href="https://bluetiger404.pages.dev" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">• bluetiger404 Hub (Wrist-Ready) ↗</a>
+            <a href="https://www.merckmanuals.com/professional" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">• Merck Manual Quick Lookup ↗</a>
+            <a href="https://weather.gov/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">• NOAA / Weather.gov ↗</a>
+          </div>
+        </div>
+
+        <div class="glass-panel-orange rounded-2xl p-5 space-y-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400">Faces &amp; Customization</span>
+          <h3 class="text-lg font-bold text-white">Watch Faces &amp; Design Tools</h3>
+          <p class="text-xs leading-relaxed text-slate-300">Build, sideload, or discover minimalist dark-mode OLED faces that sip battery and stay legible in low light.</p>
+          <div class="flex flex-col gap-1.5 pt-1 text-xs">
+            <a href="https://developer.samsung.com/watch-face-studio/overview.html" target="_blank" rel="noopener noreferrer" class="text-orange-300 hover:underline">• Samsung Watch Face Studio ↗</a>
+            <a href="https://www.facer.io/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">• Facer Watch Faces ↗</a>
+            <a href="https://play.google.com/store/apps/collection/cluster?gsr=SlNqG1p6WUpGQ2lJ" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">• Wear OS Essentials (Play Store) ↗</a>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 space-y-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Battery &amp; OLED Tips</span>
+          <h3 class="text-lg font-bold text-white">Wear OS Daily Tweaks</h3>
+          <ul class="space-y-1.5 text-xs leading-relaxed text-slate-300">
+            <li>• True black (<code class="text-cyan-300">#000</code>) faces turn off OLED pixels and extend runtime.</li>
+            <li>• Keep high-brightness web browsing on Wi-Fi when possible.</li>
+            <li>• Owner-specific setup &amp; archive notes live inside the private <strong>Owner Hub</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STOREFRONT & PRINT-ON-DEMAND VIEW ==================== -->
+    <section id="view-shop" class="view-section hidden space-y-6">
+      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Print-on-Demand &amp; Merch Launchpad</span>
+          <h2 class="text-2xl font-extrabold text-white">bluetiger404 <span class="tiger-gradient-text">Shop &amp; POD</span></h2>
+          <p class="text-sm text-slate-400">Future home for Ice &amp; Fire t-shirts, hoodies, mugs &amp; digital drops.</p>
+        </div>
+        <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-gradient-to-r from-orange-500 to-cyan-400 px-4 py-2 text-xs font-bold text-black">Support on Ko-fi ↗</a>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="glass-panel tiger-border-glow flex flex-col justify-between rounded-2xl p-5 space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300">POD T-Shirt • Slot Ready</span>
+            <h3 class="text-lg font-bold text-white">Ice &amp; Fire Cyber Tiger Tee</h3>
+            <p class="text-xs text-slate-300">Heavyweight black unisex tee featuring the glowing aqua &amp; orange cyber tiger emblem.</p>
+            <div class="flex gap-1.5 pt-1 text-[10px] font-bold text-slate-300">
+              <span class="rounded border border-slate-700 px-2 py-0.5">S</span>
+              <span class="rounded border border-slate-700 px-2 py-0.5">M</span>
+              <span class="rounded border border-slate-700 px-2 py-0.5">L</span>
+              <span class="rounded border border-slate-700 px-2 py-0.5">XL</span>
+              <span class="rounded border border-slate-700 px-2 py-0.5">2XL</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-base font-black text-cyan-300">POD Ready</span>
+            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20">Notify / Ko-fi ↗</a>
+          </div>
+        </div>
+
+        <div class="glass-panel-orange tiger-border-glow flex flex-col justify-between rounded-2xl p-5 space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block rounded-full bg-orange-500/15 px-2.5 py-0.5 text-[11px] font-bold text-orange-300">POD Hoodie • Slot Ready</span>
+            <h3 class="text-lg font-bold text-white">Error 404: Tiger Not Found Hoodie</h3>
+            <p class="text-xs text-slate-300">Dark-mode pullover hoodie with retro terminal 404 badge &amp; tiger stripe sleeve hit.</p>
+            <div class="flex gap-1.5 pt-1 text-[10px] font-bold text-slate-300">
+              <span class="rounded border border-slate-700 px-2 py-0.5">M</span>
+              <span class="rounded border border-slate-700 px-2 py-0.5">L</span>
+              <span class="rounded border border-slate-700 px-2 py-0.5">XL</span>
+              <span class="rounded border border-slate-700 px-2 py-0.5">2XL</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-base font-black text-orange-300">POD Ready</span>
+            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-orange-400/40 bg-orange-500/10 px-3.5 py-1.5 text-xs font-bold text-orange-200 hover:bg-orange-500/20">Notify / Ko-fi ↗</a>
+          </div>
+        </div>
+
+        <div class="glass-panel tiger-border-glow flex flex-col justify-between rounded-2xl p-5 space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">Mug / Stickers • Slot Ready</span>
+            <h3 class="text-lg font-bold text-white">PEEKBRAIN [SHAWN] Mug &amp; Decal</h3>
+            <p class="text-xs text-slate-300">11oz black ceramic mug + die-cut cyber tiger eye sticker pack.</p>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-base font-black text-sky-300">POD Ready</span>
+            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sky-400/40 bg-sky-500/10 px-3.5 py-1.5 text-xs font-bold text-sky-200 hover:bg-sky-500/20">Notify / Ko-fi ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-bold text-white">Connect Live Print-on-Demand &amp; Payments (When Ready)</h3>
+        <p class="text-xs leading-relaxed text-slate-300">Since this site runs as static HTML on Cloudflare Pages, you can wire up real t-shirt orders with zero monthly fees using:</p>
+        <div class="grid gap-3 sm:grid-cols-3 text-xs">
+          <a href="https://www.printful.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-800 bg-black/60 p-3 hover:border-cyan-400"><strong class="block text-cyan-300">Printful / Printify ↗</strong><span class="text-slate-400">Prints &amp; ships shirts on demand when an order hits.</span></a>
+          <a href="https://fourthwall.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-800 bg-black/60 p-3 hover:border-orange-400"><strong class="block text-orange-300">Fourthwall ↗</strong><span class="text-slate-400">Free creator merch storefront with built-in POD.</span></a>
+          <a href="https://stripe.com/payments/payment-links" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-800 bg-black/60 p-3 hover:border-sky-400"><strong class="block text-sky-300">Stripe Payment Links ↗</strong><span class="text-slate-400">Drop a buy URL directly onto any button above.</span></a>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- ==================== GOOD LOOKING OUT VIEW (PUBLIC) ==================== -->
+    <section id="view-glo" class="view-section hidden space-y-6">
+      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Public Reference &amp; Field Notes</span>
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl">Good Looking <span class="tiger-gradient-text">Out</span></h2>
+          <p class="mt-1 text-sm text-slate-400">Sourced notes worth keeping instead of letting them disappear inside old chat logs.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Good Looking Out sections">
+          <button type="button" data-glo-tab="consumer" class="glo-tab-btn rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-3.5 py-2 text-xs font-bold text-cyan-200 transition">Consumer Watchdog</button>
+          <button type="button" data-glo-tab="social" class="glo-tab-btn rounded-xl border border-slate-700 bg-black/70 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400">PC &amp; Social Issues</button>
+          <button type="button" data-glo-tab="power" class="glo-tab-btn rounded-xl border border-slate-700 bg-black/70 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-orange-400">Power, Environment &amp; Society</button>
+        </div>
+      </div>
+
+      <!-- Subpage Panel 1: Consumer Watchdog -->
+      <div id="glo-panel-consumer" class="glo-panel space-y-4">
+        <div class="glass-panel rounded-2xl p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Subpage 1 • Consumer Protection</span>
+          <h3 class="mt-1 text-lg font-bold text-white">Consumer Watchdog</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-300">Tracking sneaky fees, dark-pattern subscriptions, warranty fine print, product durability claims, and practical rights that save regular buyers money.</p>
+        </div>
+        <div id="gloListConsumer" class="grid gap-4 md:grid-cols-2"></div>
+      </div>
+
+      <!-- Subpage Panel 2: Political Correctness & Social Issues -->
+      <div id="glo-panel-social" class="glo-panel hidden space-y-4">
+        <div class="glass-panel rounded-2xl p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Subpage 2 • Culture &amp; Discourse</span>
+          <h3 class="mt-1 text-lg font-bold text-white">Political Correctness &amp; Social Issues</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-300">Clear, plain-spoken notes exploring language shifts, cultural debates, media framing, and social trends worth understanding from multiple angles.</p>
+        </div>
+        <div id="gloListSocial" class="grid gap-4 md:grid-cols-2"></div>
+      </div>
+
+      <!-- Subpage Panel 3: Political / Corporate Power, Environmental & Societal Impacts -->
+      <div id="glo-panel-power" class="glo-panel hidden space-y-4">
+        <div class="glass-panel-orange rounded-2xl p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400">Subpage 3 • Big Picture Impacts</span>
+          <h3 class="mt-1 text-lg font-bold text-white">Political &amp; Corporate Power, Environment &amp; Society</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-300">Documenting verified findings on corporate consolidation, policy incentives, resource/energy trade-offs, and long-term societal ripple effects.</p>
+        </div>
+        <div id="gloListPower" class="grid gap-4 md:grid-cols-2"></div>
+      </div>
+
+      <!-- Owner-only Add Notation Form (visible when toggled to Owner view) -->
+      <form id="gloNoteForm" class="owner-only hidden glass-panel-orange rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-orange-300">Owner Draft Tool — Add "Good Looking Out" Notation (Local Preview)</h3>
+          <span class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[10px] font-bold text-orange-200">Owner Only</span>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <select id="gloCat" class="rounded-xl border border-slate-700 bg-black/80 px-3 py-2 text-xs text-white">
+            <option value="consumer">Consumer Watchdog</option>
+            <option value="social">PC &amp; Social Issues</option>
+            <option value="power">Power, Environment &amp; Society</option>
+          </select>
+          <input type="text" id="gloTitle" required placeholder="Headline / Topic title..." class="sm:col-span-2 rounded-xl border border-slate-700 bg-black/80 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+        </div>
+        <textarea id="gloBody" required rows="2" placeholder="Key takeaway worth preserving..." class="w-full rounded-xl border border-slate-700 bg-black/80 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <input type="url" id="gloSource" placeholder="Optional source URL (https://...)" class="flex-1 rounded-xl border border-slate-700 bg-black/80 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          <button type="submit" class="rounded-xl bg-gradient-to-r from-orange-500 to-cyan-400 px-4 py-2 text-xs font-bold text-black">Save Notation</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== OWNER HUB VIEW (PRIVATE SIDE) ==================== -->
+    <section id="view-owner" class="view-section hidden space-y-6">
+      <div class="glass-panel-orange rounded-3xl p-6 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 rounded-full border border-orange-400/50 bg-orange-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-300">Owner Side • Private Preview</span>
+          <span class="text-xs text-slate-400">UI split now • Server auth (Cloudflare Access) later</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-white sm:text-3xl">bluetiger404 <span class="tiger-gradient-text">Owner Hub</span></h2>
+        <p class="text-sm text-slate-300">Personal checklists, device-specific workflows, and internal links kept strictly separate from public guest pages.</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="glass-panel rounded-2xl p-5 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Public vs. Private Map</span>
+          <h3 class="text-base font-bold text-white">Active Site Boundaries</h3>
+          <div class="space-y-2 text-xs">
+            <div class="rounded-xl border border-cyan-500/25 bg-black/60 p-3">
+              <strong class="block text-cyan-300">Public (Guest-Safe):</strong>
+              <span class="text-slate-300">Home, Search, Good Looking Out, Links &amp; News, Offline Vault, Sound Lab, Watch Hub (general Wear OS), Shop &amp; POD, Toys &amp; Tools, 404 Game, About, Privacy Policy.</span>
+            </div>
+            <div class="rounded-xl border border-orange-500/35 bg-black/60 p-3">
+              <strong class="block text-orange-300">Owner-Only (Private Side):</strong>
+              <span class="text-slate-300">Owner Hub, Agentic Build Hub, Personal Diary, GLO Notation Composer, Drive Runbook links, personal watch Recorder archive steps.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel-orange rounded-2xl p-5 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400">Personal Watch Protocol</span>
+          <h3 class="text-base font-bold text-white">Pixel Watch Recorder Archive Reminder</h3>
+          <p class="text-xs leading-relaxed text-slate-300">Moved out of the public Watch Hub so private workflows stay on your side. After exporting <code class="text-cyan-300">.m4a</code> &amp; transcripts to your Drive archive, clear local watch space safely via <strong>Settings → Apps &amp; notifications → App info → Recorder → Storage &amp; cache → Clear storage</strong> (never the in-app trash icon).</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Backups &amp; Central Rulebook</span>
+          <h3 class="text-base font-bold text-white">Workspace &amp; Deploy Links</h3>
+          <div class="flex flex-col gap-2 text-xs">
+            <a href="https://docs.google.com/document/d/1G4MT-fTrDcciLmayfUD4qNSEilPuks_gzzsvgxvPhSs/edit" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-800 bg-black/60 p-2.5 text-cyan-300 hover:border-cyan-400">bluetiger404 Site Runbook &amp; Central Rules ↗</a>
+            <a href="https://drive.google.com/drive/folders/1fI_OOoPVjrSSfKbUM1__Gae_hZ7BOCqO" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-800 bg-black/60 p-2.5 text-sky-300 hover:border-cyan-400">Drive Folder: bluetiger404-gemini ↗</a>
+            <a href="https://github.com/Bluetiger404/bluetiger404-site" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-800 bg-black/60 p-2.5 text-orange-300 hover:border-orange-400">GitHub Repo: Bluetiger404/bluetiger404-site ↗</a>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 space-y-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Security Note</span>
+          <h3 class="text-base font-bold text-white">Before Putting Sensitive Data Here</h3>
+          <p class="text-xs leading-relaxed text-slate-300">A client-side toggle hides Owner pages visually, not from someone viewing page source. Before adding real private notes or admin actions, enable <strong>Cloudflare Access (Zero Trust free tier)</strong> on a separate <code class="text-cyan-300">/owner</code> or <code class="text-cyan-300">admin.</code> subdomain so Cloudflare verifies your login before serving a single byte.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="view-about" class="view-section hidden space-y-6">
       <div class="glass-panel rounded-3xl p-6 sm:p-8">
         <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
@@ -862,7 +1221,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'bluetiger404_site_state_v8';
+      const STORAGE_KEY = 'bluetiger404_site_state_v11';
 
       const defaultState = {
         projects: [
@@ -905,6 +1264,11 @@
           { id: 's1', text: 'Welcome to the bluetiger404 wall — drop a note!', date: '2026-12-13' }
         ],
         gameBest: 0,
+        gloNotes: [
+          { id: 'g1', cat: 'consumer', title: 'Watch for Auto-Renew & Free-Trial Traps', body: 'Starter slot: log hidden fees, restocking rules, cancellation friction, and practical warranty tips discovered over time.', source: '', date: '2026-12-16' },
+          { id: 'g2', cat: 'social', title: 'Language Shifts & Framing Notes', body: 'Starter slot: record neutral, sourced breakdowns of cultural and social debates worth revisiting.', source: '', date: '2026-12-16' },
+          { id: 'g3', cat: 'power', title: 'Corporate Consolidation & Resource Trade-Offs', body: 'Starter slot: document verified facts on political/corporate power, environmental footprints, and long-term societal impacts.', source: '', date: '2026-12-16' }
+        ],
         offline: [
           { id: 'o1', title: 'International Morse Code & SOS', category: 'Comms', body: 'SOS: ... --- ...\nA .-   B -... C -.-. D -..  E .    F ..-.\nG --.  H .... I ..   J .--- K -.-  L .-..\nM --   N -.   O ---  P .--. Q --.- R .-.\nS ...  T -    U ..-  V ...- W .--  X -..-\nY -.-- Z --..\n0 ----- 1 .---- 2 ..--- 3 ...-- 4 ....-\n5 ..... 6 -.... 7 --... 8 ---.. 9 ----.' },
           { id: 'o2', title: 'Emergency & Citizen Radio Frequencies (US)', category: 'Comms', body: 'NOAA Weather: 162.400, 162.425, 162.450, 162.475, 162.500, 162.525, 162.550 MHz\nFRS/GMRS Ch 1 (Calling): 462.5625 MHz | Ch 20 (Emergency/Travel): 462.6750 MHz\nCB Ch 9 (Emergency): 27.065 MHz | Ch 19 (Highway): 27.185 MHz\nVHF Marine Ch 16 (Distress): 156.800 MHz\n2m Ham Calling: 146.520 MHz | 70cm Ham Calling: 446.000 MHz' },
@@ -929,6 +1293,7 @@
             reactions: parsed.reactions && typeof parsed.reactions === 'object' ? parsed.reactions : defaultState.reactions,
             shoutbox: Array.isArray(parsed.shoutbox) ? parsed.shoutbox : defaultState.shoutbox,
             gameBest: typeof parsed.gameBest === 'number' ? parsed.gameBest : 0,
+            gloNotes: Array.isArray(parsed.gloNotes) ? parsed.gloNotes : defaultState.gloNotes,
             offline: Array.isArray(parsed.offline) ? parsed.offline : defaultState.offline
           };
         } catch (e) {
@@ -1106,6 +1471,7 @@
         renderSearch();
         const nc = document.getElementById('newsletterCount');
         if (nc) nc.textContent = state.subscribers.length + ' local preview signup(s) (connects to Substack / Buttondown / Worker when live).';
+        if (typeof renderGloNotes === 'function') renderGloNotes();
       }
 
       function exportJsonBackup() {
@@ -1209,10 +1575,17 @@
         if (np) np.textContent = 'Idle';
       }
 
+      document.getElementById('pianoOctave').addEventListener('change', e => {
+        const oct = e.target.value === '0.5' ? '3' : e.target.value === '2' ? '5' : '4';
+        const nextOct = String(parseInt(oct, 10) + 1);
+        document.getElementById('pianoRangeLabel').textContent = 'C' + oct + ' – C' + nextOct;
+      });
+
       document.getElementById('pianoKeys').parentElement.addEventListener('click', e => {
         const key = e.target.closest('.piano-key');
         if (!key) return;
-        const freq = parseFloat(key.dataset.note);
+        const mult = parseFloat(document.getElementById('pianoOctave').value) || 1;
+        const freq = Math.round(parseFloat(key.dataset.note) * mult * 100) / 100;
         const wave = document.getElementById('pianoWave').value;
         playSingleTone(freq, wave, 0.4);
         document.getElementById('pianoStatus').textContent = 'Played ' + key.dataset.label + ' (' + freq + ' Hz • ' + wave + ')';
@@ -1270,7 +1643,7 @@
         btn.addEventListener('click', () => {
           const kind = btn.dataset.sfx;
           const ctx = getAudioCtx();
-          if (kind === 'white' || kind === 'pink') {
+          if (kind === 'white' || kind === 'pink' || kind === 'brown') {
             stopContinuousAudio();
             const bufferSize = ctx.sampleRate * 2;
             const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
@@ -1280,6 +1653,9 @@
               const white = Math.random() * 2 - 1;
               if (kind === 'white') {
                 data[i] = white * 0.2;
+              } else if (kind === 'brown') {
+                b0 = (b0 + (0.02 * white)) / 1.02;
+                data[i] = b0 * 1.8;
               } else {
                 b0 = 0.997 * b0 + white * 0.029;
                 b1 = 0.985 * b1 + white * 0.032;
@@ -1318,6 +1694,29 @@
             document.getElementById('genWave').value = 'sawtooth';
             stopContinuousAudio();
             document.getElementById('genToggleBtn').click();
+          } else if (kind === 'coin') {
+            playSingleTone(987.77, 'square', 0.08);
+            setTimeout(() => playSingleTone(1318.51, 'square', 0.25), 75);
+          } else if (kind === 'kick') {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(150, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(38, ctx.currentTime + 0.16);
+            g.gain.setValueAtTime(0.45, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 0.16);
+          } else if (kind === 'snare' || kind === 'hihat' || kind === 'boom') {
+            const dur = kind === 'hihat' ? 0.06 : kind === 'snare' ? 0.15 : 0.45;
+            const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, kind === 'boom' ? 1.5 : 2.2);
+            const node = ctx.createBufferSource();
+            node.buffer = buf;
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(kind === 'hihat' ? 0.2 : 0.35, ctx.currentTime);
+            node.connect(g); g.connect(ctx.destination);
+            node.start();
           }
         });
       });
@@ -1332,6 +1731,24 @@
         deck: [
           [783.99,1.5],[698.46,0.5],[659.25,1],[587.33,1],[523.25,1],[587.33,1],[659.25,1],[523.25,1],
           [587.33,0.5],[659.25,0.5],[698.46,0.5],[587.33,0.5],[659.25,1.5],[587.33,0.5],[523.25,1],[493.88,1],[523.25,2]
+        ],
+        wish: [
+          [392.00,1],[523.25,1],[523.25,0.5],[587.33,0.5],[523.25,0.5],[493.88,0.5],[440.00,1],[440.00,1],
+          [440.00,1],[587.33,1],[587.33,0.5],[659.25,0.5],[587.33,0.5],[523.25,0.5],[493.88,1],[392.00,1],
+          [392.00,1],[659.25,1],[659.25,0.5],[698.46,0.5],[659.25,0.5],[587.33,0.5],[523.25,1],[440.00,1],
+          [392.00,0.5],[392.00,0.5],[440.00,1],[587.33,1],[493.88,1],[523.25,2]
+        ],
+        silent: [
+          [392.00,1.5],[440.00,0.5],[392.00,1],[329.63,3],[392.00,1.5],[440.00,0.5],[392.00,1],[329.63,3],
+          [587.33,2],[587.33,1],[493.88,3],[523.25,2],[523.25,1],[392.00,3]
+        ],
+        joy: [
+          [523.25,1],[493.88,0.75],[440.00,0.25],[392.00,1.5],[349.23,0.5],[329.63,1],[293.66,1],[261.63,1.5],
+          [392.00,0.5],[440.00,1.5],[440.00,0.5],[493.88,1.5],[493.88,0.5],[523.25,3]
+        ],
+        carol: [
+          [493.88,1],[440.00,0.5],[493.88,0.5],[392.00,1],[493.88,1],[440.00,0.5],[493.88,0.5],[392.00,1],
+          [493.88,1],[440.00,0.5],[493.88,0.5],[392.00,1],[659.25,1],[587.33,0.5],[659.25,0.5],[523.25,1]
         ],
         tiger: [
           [261.63,1],[311.13,1],[392.00,1],[523.25,1],[466.16,1],[392.00,1],[311.13,1],[349.23,1],
@@ -1530,12 +1947,90 @@
         renderPomo();
       });
 
+            // ==================== WATCH LIVE CLOCK + EXTRA TOYS ====================
+      function tickWatchClock() {
+        const now = new Date();
+        const tEl = document.getElementById('watchLiveTime');
+        const sEl = document.getElementById('watchLiveSec');
+        const dEl = document.getElementById('watchLiveDate');
+        if (tEl) tEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (sEl) sEl.textContent = String(now.getSeconds()).padStart(2, '0') + ' SEC';
+        if (dEl) dEl.textContent = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+      tickWatchClock();
+      setInterval(tickWatchClock, 1000);
+
+      // Reflex Timer
+      let reflexState = 'idle', reflexStart = 0, reflexTimer = null, reflexBestMs = null;
+      const reflexPad = document.getElementById('reflexPad');
+      reflexPad.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        if (reflexState === 'idle') {
+          reflexState = 'waiting';
+          reflexPad.textContent = 'Wait for Aqua...';
+          reflexPad.className = 'w-full rounded-xl border border-orange-500/50 bg-orange-950/60 py-8 text-sm font-bold text-orange-200 transition';
+          document.getElementById('reflexStatus').textContent = 'Hold steady...';
+          reflexTimer = setTimeout(() => {
+            reflexState = 'ready';
+            reflexStart = performance.now();
+            reflexPad.textContent = 'TAP NOW!';
+            reflexPad.className = 'w-full rounded-xl border border-cyan-300 bg-cyan-400 py-8 text-sm font-black text-black transition';
+          }, 1200 + Math.random() * 2200);
+        } else if (reflexState === 'waiting') {
+          clearTimeout(reflexTimer);
+          reflexState = 'idle';
+          reflexPad.textContent = 'Too soon! Tap to Retry';
+          reflexPad.className = 'w-full rounded-xl border border-sky-500/40 bg-slate-900/90 py-8 text-sm font-bold text-cyan-200 transition';
+        } else if (reflexState === 'ready') {
+          const ms = Math.round(performance.now() - reflexStart);
+          reflexState = 'idle';
+          if (reflexBestMs === null || ms < reflexBestMs) {
+            reflexBestMs = ms;
+            document.getElementById('reflexBest').textContent = ms + ' ms';
+          }
+          reflexPad.textContent = ms + ' ms — Tap to Go Again';
+          reflexPad.className = 'w-full rounded-xl border border-sky-500/40 bg-slate-900/90 py-8 text-sm font-bold text-cyan-200 transition';
+          document.getElementById('reflexStatus').textContent = 'Last reaction: ' + ms + ' ms';
+        }
+      });
+
+      // Dice & Coin Roller
+      document.querySelectorAll('.die-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sides = parseInt(btn.dataset.die, 10);
+          const roll = Math.floor(Math.random() * sides) + 1;
+          const label = sides === 2 ? (roll === 1 ? 'HEADS' : 'TAILS') : String(roll);
+          document.getElementById('diceResult').textContent = label;
+          document.getElementById('diceLog').textContent = 'Rolled ' + (sides === 2 ? 'Coin' : 'd' + sides) + ' -> ' + label;
+        });
+      });
+
+      // Base64 & SHA-256
+      document.getElementById('b64EncBtn').addEventListener('click', () => {
+        const val = document.getElementById('cryptoInput').value;
+        try {
+          document.getElementById('cryptoOutput').textContent = btoa(unescape(encodeURIComponent(val)));
+        } catch (err) {
+          document.getElementById('cryptoOutput').textContent = 'Encoding error';
+        }
+      });
+      document.getElementById('sha256Btn').addEventListener('click', async () => {
+        const val = document.getElementById('cryptoInput').value;
+        try {
+          const buf = new TextEncoder().encode(val);
+          const hash = await crypto.subtle.digest('SHA-256', buf);
+          const hex = Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+          document.getElementById('cryptoOutput').textContent = hex;
+        } catch (err) {
+          document.getElementById('cryptoOutput').textContent = 'WebCrypto unavailable here';
+        }
+      });
+
       // ==================== 404 CYBER TIGER MINI-GAME ====================
       const gCanvas = document.getElementById('tigerGameCanvas');
       const gCtx = gCanvas.getContext('2d');
       let gameRaf = null;
       let gameRunning = false;
-      let lastFrameTime = 0;
       let tigerY = 148, tigerVy = 0, spikeX = 600, score = 0;
 
       function drawGameFrame() {
@@ -1563,14 +2058,12 @@
         gCtx.fill();
       }
 
-      function stepGame(ts) {
+      function stepGame() {
         if (!gameRunning) return;
-        const dt = lastFrameTime ? Math.min((ts - lastFrameTime) / 16.667, 2.5) : 1;
-        lastFrameTime = ts || performance.now();
-        tigerVy += 0.75 * dt;
-        tigerY += tigerVy * dt;
+        tigerVy += 0.75;
+        tigerY += tigerVy;
         if (tigerY >= 148) { tigerY = 148; tigerVy = 0; }
-        spikeX -= 5.2 * dt;
+        spikeX -= 5.2;
         if (spikeX < -30) {
           spikeX = 610;
           score += 10;
@@ -1595,23 +2088,17 @@
       function jumpOrStartGame() {
         if (!gameRunning) {
           cancelAnimationFrame(gameRaf);
-          lastFrameTime = 0;
           tigerY = 148; tigerVy = 0; spikeX = 600; score = 0;
           document.getElementById('gameScore').textContent = '0';
           gameRunning = true;
-          gameRaf = requestAnimationFrame(stepGame);
+          stepGame();
         } else if (tigerY >= 147) {
           tigerVy = -12.5;
         }
       }
 
-      function handleGameTap(e) {
-        if (e.type === 'touchstart' || e.type === 'pointerdown') e.preventDefault();
-        jumpOrStartGame();
-      }
-      document.getElementById('gameStartBtn').addEventListener('pointerdown', handleGameTap);
-      gCanvas.addEventListener('pointerdown', handleGameTap);
-      gCanvas.style.touchAction = 'manipulation';
+      document.getElementById('gameStartBtn').addEventListener('click', jumpOrStartGame);
+      gCanvas.addEventListener('click', jumpOrStartGame);
       window.addEventListener('keydown', e => {
         if (e.code === 'Space' && !document.getElementById('view-404').classList.contains('hidden')) {
           e.preventDefault();
@@ -1790,6 +2277,103 @@
         };
         reader.readAsText(file);
         e.target.value = '';
+      });
+
+      // ==================== PUBLIC / OWNER MODE SWITCHER (UI PREVIEW) ====================
+      let isOwnerMode = false;
+      try { isOwnerMode = localStorage.getItem('bluetiger404_mode') === 'owner'; } catch (e) {}
+
+      function applySiteMode() {
+        document.querySelectorAll('.owner-only').forEach(el => el.classList.toggle('hidden', !isOwnerMode));
+        const banner = document.getElementById('ownerModeBanner');
+        if (banner) banner.classList.toggle('hidden', !isOwnerMode);
+        const label = isOwnerMode ? 'Owner' : 'Public';
+        const cls = isOwnerMode
+          ? 'rounded-full border border-orange-400/60 bg-orange-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-200 transition hover:bg-orange-500/30'
+          : 'rounded-full border border-cyan-400/40 bg-cyan-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-200 transition hover:bg-cyan-500/20';
+        const dBtn = document.getElementById('siteModeToggle');
+        const mBtn = document.getElementById('mobileModeToggle');
+        if (dBtn) { dBtn.textContent = label; dBtn.className = 'ml-1.5 ' + cls; }
+        if (mBtn) { mBtn.textContent = label; mBtn.className = cls; }
+      }
+
+      function toggleSiteMode() {
+        isOwnerMode = !isOwnerMode;
+        try { localStorage.setItem('bluetiger404_mode', isOwnerMode ? 'owner' : 'public'); } catch (e) {}
+        applySiteMode();
+        if (!isOwnerMode) {
+          const activeOwner = ['owner', 'projects', 'diary'].some(id => {
+            const el = document.getElementById('view-' + id);
+            return el && !el.classList.contains('hidden');
+          });
+          if (activeOwner) switchView('home');
+        }
+        showToast(isOwnerMode ? 'Owner view enabled (UI preview)' : 'Public guest view active');
+      }
+
+      document.getElementById('siteModeToggle').addEventListener('click', toggleSiteMode);
+      document.getElementById('mobileModeToggle').addEventListener('click', toggleSiteMode);
+      applySiteMode();
+
+      // ==================== GOOD LOOKING OUT TABS & NOTES ====================
+      function switchGloTab(tab) {
+        document.querySelectorAll('.glo-panel').forEach(p => p.classList.add('hidden'));
+        const target = document.getElementById('glo-panel-' + tab);
+        if (target) target.classList.remove('hidden');
+        document.querySelectorAll('.glo-tab-btn').forEach(btn => {
+          const active = btn.dataset.gloTab === tab;
+          btn.className = active
+            ? 'glo-tab-btn rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-3.5 py-2 text-xs font-bold text-cyan-200 transition'
+            : 'glo-tab-btn rounded-xl border border-slate-700 bg-black/70 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400';
+        });
+      }
+
+      document.querySelectorAll('.glo-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchGloTab(btn.dataset.gloTab));
+      });
+
+      function renderGloNotes() {
+        const map = { consumer: 'gloListConsumer', social: 'gloListSocial', power: 'gloListPower' };
+        Object.keys(map).forEach(cat => {
+          const box = document.getElementById(map[cat]);
+          if (!box) return;
+          const items = (state.gloNotes || []).filter(n => n.cat === cat);
+          box.innerHTML = items.map(n => `
+            <article class="glass-panel rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(n.date || '')}</span>
+                ${isOwnerMode ? `<button type="button" data-del-glo="${escapeHtml(n.id)}" class="text-[11px] text-slate-500 hover:text-orange-400">Remove</button>` : ''}
+              </div>
+              <h4 class="text-sm font-bold text-white">${escapeHtml(n.title)}</h4>
+              <p class="text-xs leading-relaxed text-slate-300">${escapeHtml(n.body)}</p>
+              ${n.source ? `<a href="${escapeHtml(n.source)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-semibold text-sky-300 hover:underline">Source ↗</a>` : ''}
+            </article>
+          `).join('') || '<p class="text-xs text-slate-400">No notations logged here yet.</p>';
+        });
+      }
+
+      document.getElementById('gloNoteForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const cat = document.getElementById('gloCat').value;
+        const title = document.getElementById('gloTitle').value.trim();
+        const body = document.getElementById('gloBody').value.trim();
+        const source = document.getElementById('gloSource').value.trim();
+        if (!title || !body) return;
+        state.gloNotes.unshift({ id: 'g' + Date.now(), cat, title, body, source, date: new Date().toISOString().slice(0, 10) });
+        saveState();
+        renderGloNotes();
+        switchGloTab(cat);
+        e.target.reset();
+        showToast('Saved notation to Good Looking Out');
+      });
+
+      document.getElementById('view-glo').addEventListener('click', e => {
+        const id = e.target.dataset.delGlo;
+        if (!id) return;
+        state.gloNotes = state.gloNotes.filter(n => n.id !== id);
+        saveState();
+        renderGloNotes();
+        showToast('Notation removed');
       });
 
       renderAll();
