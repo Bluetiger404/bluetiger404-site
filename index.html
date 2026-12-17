@@ -120,6 +120,20 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #38bdf8;
     }
+    .bevel-timer {
+      box-shadow: inset 0 2px 1px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,0,0,0.35), 0 8px 20px rgba(0,0,0,0.45);
+    }
+    .holo-badge-wrap {
+      position: relative;
+      perspective: 900px;
+    }
+    .holo-badge-wrap img {
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+    .holo-badge-wrap:hover img {
+      transform: scale(1.04) rotateY(8deg);
+      filter: drop-shadow(0 0 26px rgba(220, 38, 38, 0.72));
+    }
   </style>
 </head>
 <body class="text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -570,6 +584,7 @@
               <option value="silent">Silent Night (8-Bit)</option>
               <option value="joy">Joy to the World (8-Bit)</option>
               <option value="carol">Carol of the Bells (8-Bit)</option>
+              <option value="sugarplum">Dance of the Sugar Plum Fairy (8-Bit)</option>
               <option value="tiger">Cyber Tiger Theme (8-Bit Loop)</option>
             </select>
             <div class="flex items-center gap-2">
@@ -647,44 +662,131 @@
           </div>
         </div>
 
-        <!-- Toy 2: Altitude Canning & Boil Calculator -->
+        <!-- Toy 2: All-in-One Currency & Measurement Converter -->
         <div class="glass-panel-orange rounded-2xl p-5 space-y-4">
-          <div>
-            <h3 class="text-lg font-bold text-white">Altitude Boil &amp; Canning Adjuster</h3>
-            <p class="text-xs text-slate-400">Based on USDA Home Canning &amp; water-safety guidelines.</p>
-          </div>
-          <div>
-            <label for="altFeetInput" class="block text-xs font-semibold text-slate-300">Elevation: <span id="altFeetVal" class="text-orange-300">1,200</span> ft</label>
-            <input type="range" id="altFeetInput" min="0" max="10000" step="250" value="1200" class="mt-2 w-full accent-orange-400" />
-          </div>
-          <div class="grid grid-cols-2 gap-3 text-xs">
-            <div class="rounded-xl border border-slate-800 bg-black/75 p-3">
-              <span class="block text-slate-400">Water Boil Time</span>
-              <strong id="altBoilTime" class="mt-1 block text-base text-cyan-300">1 min</strong>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Currency &amp; Unit Converter</h3>
+              <p class="text-xs text-slate-400">Fast all-in-one offline converter (editable reference FX rates).</p>
             </div>
-            <div class="rounded-xl border border-slate-800 bg-black/75 p-3">
-              <span class="block text-slate-400">Questionable Low-Acid Boil</span>
-              <strong id="altCanBoil" class="mt-1 block text-base text-orange-300">11 min</strong>
+            <select id="convCategory" class="rounded-lg border border-slate-700 bg-black/80 px-2.5 py-1.5 text-xs font-bold text-orange-200 focus:border-orange-400 focus:outline-none">
+              <option value="currency">Currency (FX)</option>
+              <option value="length">Length</option>
+              <option value="weight">Weight / Mass</option>
+              <option value="temp">Temperature</option>
+              <option value="volume">Volume</option>
+              <option value="speed">Speed</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input type="number" id="convVal" value="100" step="any" class="col-span-2 rounded-xl border border-slate-700 bg-black/80 px-3 py-2 font-mono text-sm text-white focus:border-cyan-400 focus:outline-none" />
+            <select id="convFrom" class="rounded-xl border border-slate-700 bg-black/80 px-2.5 py-2 text-xs text-cyan-200"></select>
+            <select id="convTo" class="rounded-xl border border-slate-700 bg-black/80 px-2.5 py-2 text-xs text-orange-200"></select>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-black/80 px-3.5 py-2.5">
+            <span id="convResult" class="font-mono text-lg font-black text-cyan-300">--</span>
+            <button type="button" id="convSwapBtn" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:border-cyan-400">⇄ Swap</button>
+          </div>
+          <p id="convNote" class="text-[10px] text-slate-400">FX rates are offline reference estimates—verify live rates before transactions.</p>
+        </div>
+      </div>
+
+      <!-- Toy 3: 4x Independent Beveled Countdown Timers -->
+      <div class="glass-panel rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Multi-Tasking Utility</span>
+            <h3 class="text-lg font-bold text-white">4× Countdown Timer Deck</h3>
+            <p class="text-xs text-slate-400">Run up to 4 timers simultaneously. Tap any colored bevel square to set Hours / Mins / Secs.</p>
+          </div>
+          <button type="button" id="stopAllTimersBtn" class="rounded-xl border border-slate-700 bg-black/70 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-orange-400">Reset All</button>
+        </div>
+        <div id="timerDeck" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div class="space-y-2 text-center" data-timer-slot="0">
+            <button type="button" data-timer-open="0" class="bevel-timer flex aspect-square w-full flex-col items-center justify-center rounded-2xl border border-cyan-200/70 bg-gradient-to-br from-cyan-300 via-cyan-400 to-sky-500 p-3 text-black transition active:scale-95">
+              <span class="timer-label text-[10px] font-extrabold uppercase tracking-widest opacity-80">Timer 1</span>
+              <span id="timerDisp0" class="timer-display mt-1 font-mono text-2xl font-black tracking-tight sm:text-3xl">00:00:00</span>
+              <span class="mt-2 rounded bg-black/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black">Tap to Set</span>
+            </button>
+            <div class="flex justify-center gap-1.5">
+              <button type="button" data-timer-toggle="0" class="rounded-lg bg-cyan-400 px-3 py-1 text-[11px] font-bold text-black">Start</button>
+              <button type="button" data-timer-reset="0" class="rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300">Reset</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-center" data-timer-slot="1">
+            <button type="button" data-timer-open="1" class="bevel-timer flex aspect-square w-full flex-col items-center justify-center rounded-2xl border border-orange-200/70 bg-gradient-to-br from-orange-300 via-orange-400 to-amber-500 p-3 text-black transition active:scale-95">
+              <span class="timer-label text-[10px] font-extrabold uppercase tracking-widest opacity-80">Timer 2</span>
+              <span id="timerDisp1" class="timer-display mt-1 font-mono text-2xl font-black tracking-tight sm:text-3xl">00:00:00</span>
+              <span class="mt-2 rounded bg-black/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black">Tap to Set</span>
+            </button>
+            <div class="flex justify-center gap-1.5">
+              <button type="button" data-timer-toggle="1" class="rounded-lg bg-orange-400 px-3 py-1 text-[11px] font-bold text-black">Start</button>
+              <button type="button" data-timer-reset="1" class="rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300">Reset</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-center" data-timer-slot="2">
+            <button type="button" data-timer-open="2" class="bevel-timer flex aspect-square w-full flex-col items-center justify-center rounded-2xl border border-sky-200/70 bg-gradient-to-br from-sky-300 via-sky-400 to-blue-500 p-3 text-black transition active:scale-95">
+              <span class="timer-label text-[10px] font-extrabold uppercase tracking-widest opacity-80">Timer 3</span>
+              <span id="timerDisp2" class="timer-display mt-1 font-mono text-2xl font-black tracking-tight sm:text-3xl">00:00:00</span>
+              <span class="mt-2 rounded bg-black/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black">Tap to Set</span>
+            </button>
+            <div class="flex justify-center gap-1.5">
+              <button type="button" data-timer-toggle="2" class="rounded-lg bg-sky-400 px-3 py-1 text-[11px] font-bold text-black">Start</button>
+              <button type="button" data-timer-reset="2" class="rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300">Reset</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-center" data-timer-slot="3">
+            <button type="button" data-timer-open="3" class="bevel-timer flex aspect-square w-full flex-col items-center justify-center rounded-2xl border border-rose-200/70 bg-gradient-to-br from-rose-400 via-red-500 to-orange-600 p-3 text-black transition active:scale-95">
+              <span class="timer-label text-[10px] font-extrabold uppercase tracking-widest opacity-80">Timer 4</span>
+              <span id="timerDisp3" class="timer-display mt-1 font-mono text-2xl font-black tracking-tight sm:text-3xl">00:00:00</span>
+              <span class="mt-2 rounded bg-black/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black">Tap to Set</span>
+            </button>
+            <div class="flex justify-center gap-1.5">
+              <button type="button" data-timer-toggle="3" class="rounded-lg bg-rose-400 px-3 py-1 text-[11px] font-bold text-black">Start</button>
+              <button type="button" data-timer-reset="3" class="rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-slate-300">Reset</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Toy 3: Focus / Pomodoro Timer -->
-      <div class="glass-panel flex flex-col items-center justify-between gap-4 rounded-2xl p-5 sm:flex-row">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Productivity Toy</span>
-          <h3 class="text-lg font-bold text-white">Cyber Tiger Focus Timer</h3>
-          <p class="text-xs text-slate-400">Stay locked in during writing or coding sprints.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <span id="pomoDisplay" class="font-mono text-2xl font-black text-cyan-300">25:00</span>
-          <button type="button" id="pomoStartBtn" class="rounded-xl bg-cyan-400 px-4 py-2 text-xs font-bold text-black">Start</button>
-          <button type="button" id="pomoResetBtn" class="rounded-xl border border-slate-700 bg-black/70 px-3 py-2 text-xs font-semibold text-slate-300">Reset</button>
+      <!-- Pop-up Number Picker Modal for Countdown Timers -->
+      <div id="timerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-xs rounded-3xl border border-cyan-400/40 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 id="timerModalTitle" class="text-base font-extrabold text-white">Set Timer 1</h4>
+            <button type="button" id="timerModalClose" class="rounded-lg border border-slate-700 px-2 py-0.5 text-xs text-slate-300">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div>
+              <label for="tmHours" class="block text-[10px] font-bold uppercase text-cyan-300">Hours</label>
+              <input type="number" id="tmHours" min="0" max="99" value="0" class="mt-1 w-full rounded-xl border border-slate-700 bg-black py-2.5 text-center font-mono text-xl font-black text-white focus:border-cyan-400 focus:outline-none" />
+            </div>
+            <div>
+              <label for="tmMins" class="block text-[10px] font-bold uppercase text-orange-300">Mins</label>
+              <input type="number" id="tmMins" min="0" max="59" value="5" class="mt-1 w-full rounded-xl border border-slate-700 bg-black py-2.5 text-center font-mono text-xl font-black text-white focus:border-orange-400 focus:outline-none" />
+            </div>
+            <div>
+              <label for="tmSecs" class="block text-[10px] font-bold uppercase text-sky-300">Secs</label>
+              <input type="number" id="tmSecs" min="0" max="59" value="0" class="mt-1 w-full rounded-xl border border-slate-700 bg-black py-2.5 text-center font-mono text-xl font-black text-white focus:border-sky-400 focus:outline-none" />
+            </div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-1.5">
+            <button type="button" data-tpreset="60" class="timer-preset rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1 text-[11px] font-bold text-slate-200">1m</button>
+            <button type="button" data-tpreset="300" class="timer-preset rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1 text-[11px] font-bold text-slate-200">5m</button>
+            <button type="button" data-tpreset="900" class="timer-preset rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1 text-[11px] font-bold text-slate-200">15m</button>
+            <button type="button" data-tpreset="1500" class="timer-preset rounded-lg border border-slate-700 bg-black/70 px-2.5 py-1 text-[11px] font-bold text-slate-200">25m</button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="timerModalSave" class="flex-1 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 py-2 text-xs font-extrabold text-black">Set &amp; Ready</button>
+            <button type="button" id="timerModalStart" class="flex-1 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 py-2 text-xs font-extrabold text-black">Set &amp; Start</button>
+          </div>
         </div>
       </div>
 
-      <div class="grid gap-6 lg:grid-cols-3">
+            <div class="grid gap-6 lg:grid-cols-3">
         <!-- Toy 4: Reflex / Reaction Time Tester -->
         <div class="glass-panel rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
@@ -732,6 +834,17 @@
         </div>
         <h2 class="text-3xl font-black text-white sm:text-4xl">Lost in the <span class="tiger-gradient-text">Ice &amp; Fire</span>?</h2>
         <p class="mx-auto max-w-lg text-sm text-slate-300">You wandered off the map—so dodge the orange firewall spikes with Cyber Tiger while you're here.</p>
+
+        <div class="holo-badge-wrap mx-auto flex max-w-xs flex-col items-center py-2">
+          <img
+            src="images/badge-404-shadow.jpg"
+            alt="404 Not Found Shadow Tiger Badge"
+            class="blend-black h-48 w-48 rounded-full object-contain sm:h-56 sm:w-56"
+          />
+          <p class="mt-2 max-w-xs text-[11px] leading-relaxed text-red-300/90">
+            <strong class="uppercase tracking-widest text-red-400">The Inner Fold:</strong> Unseen in the shadows until something breaks—then it flashes like a klaxon and vanishes again.
+          </p>
+        </div>
 
         <div class="mx-auto max-w-xl">
           <canvas id="tigerGameCanvas" width="600" height="200" class="w-full rounded-2xl border border-sky-500/30 bg-black"></canvas>
@@ -961,76 +1074,125 @@
     <section id="view-shop" class="view-section hidden space-y-6">
       <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Print-on-Demand &amp; Merch Launchpad</span>
-          <h2 class="text-2xl font-extrabold text-white">bluetiger404 <span class="tiger-gradient-text">Shop &amp; POD</span></h2>
-          <p class="text-sm text-slate-400">Future home for Ice &amp; Fire t-shirts, hoodies, mugs &amp; digital drops.</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Print-on-Demand &amp; Merch Mockups</span>
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl">bluetiger404 <span class="tiger-gradient-text">Shop &amp; POD</span></h2>
+          <p class="text-sm text-slate-400">Concept mockups for Ice &amp; Fire and Inner Fold 404 drops—sizes up to 4XL on black tees &amp; hoodies.</p>
         </div>
         <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-xl bg-gradient-to-r from-orange-500 to-cyan-400 px-4 py-2 text-xs font-bold text-black">Support on Ko-fi ↗</a>
       </div>
 
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-6 md:grid-cols-2">
+        <!-- Product 1: Heavyweight Black T-Shirts (3 Mockups) -->
         <div class="glass-panel tiger-border-glow flex flex-col justify-between rounded-2xl p-5 space-y-4">
-          <div class="space-y-2">
-            <span class="inline-block rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300">POD T-Shirt • Slot Ready</span>
-            <h3 class="text-lg font-bold text-white">Ice &amp; Fire Cyber Tiger Tee</h3>
-            <p class="text-xs text-slate-300">Heavyweight black unisex tee featuring the glowing aqua &amp; orange cyber tiger emblem.</p>
-            <div class="flex gap-1.5 pt-1 text-[10px] font-bold text-slate-300">
-              <span class="rounded border border-slate-700 px-2 py-0.5">S</span>
-              <span class="rounded border border-slate-700 px-2 py-0.5">M</span>
-              <span class="rounded border border-slate-700 px-2 py-0.5">L</span>
-              <span class="rounded border border-slate-700 px-2 py-0.5">XL</span>
-              <span class="rounded border border-slate-700 px-2 py-0.5">2XL</span>
+          <div class="space-y-3">
+            <div class="aspect-square overflow-hidden rounded-xl border border-slate-800 bg-black">
+              <img id="shopImgTee" src="images/mockup-tee-hero.jpg" alt="Cyber Tiger Tee Mockup" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-shop-target="shopImgTee" data-shop-src="images/mockup-tee-hero.jpg" class="shop-thumb flex-1 rounded-lg border border-cyan-400 bg-cyan-500/10 py-1 text-[10px] font-bold text-cyan-200">Hero Tiger</button>
+              <button type="button" data-shop-target="shopImgTee" data-shop-src="images/mockup-tee-badge.jpg" class="shop-thumb flex-1 rounded-lg border border-slate-700 bg-black/70 py-1 text-[10px] font-bold text-slate-300">Pocket Badge</button>
+              <button type="button" data-shop-target="shopImgTee" data-shop-src="images/mockup-tee-404.jpg" class="shop-thumb flex-1 rounded-lg border border-slate-700 bg-black/70 py-1 text-[10px] font-bold text-red-300">404 Shadow</button>
+            </div>
+            <div>
+              <span class="inline-block rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300">POD T-Shirts • 3 Concepts</span>
+              <h3 class="mt-1.5 text-lg font-bold text-white">Heavyweight Black Cyber Tiger Tees</h3>
+              <p class="mt-1 text-xs text-slate-300">Switch between the full-chest Ice &amp; Fire hero tiger, minimalist pocket badge, and the crimson 404 Not Found shadow edition.</p>
+              <div class="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300">
+                <span class="rounded border border-slate-700 px-2 py-0.5">S</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">M</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">L</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">XL</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">2XL</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">3XL</span>
+                <span class="rounded border border-cyan-400/50 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">4XL</span>
+              </div>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-2">
-            <span class="text-base font-black text-cyan-300">POD Ready</span>
-            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20">Notify / Ko-fi ↗</a>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-sm font-black text-cyan-300">Mockup Ready</span>
+            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-cyan-400/40 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20">Pre-Order / Ko-fi ↗</a>
           </div>
         </div>
 
+        <!-- Product 2: Heavyweight Black Hoodies (2 Mockups) -->
         <div class="glass-panel-orange tiger-border-glow flex flex-col justify-between rounded-2xl p-5 space-y-4">
-          <div class="space-y-2">
-            <span class="inline-block rounded-full bg-orange-500/15 px-2.5 py-0.5 text-[11px] font-bold text-orange-300">POD Hoodie • Slot Ready</span>
-            <h3 class="text-lg font-bold text-white">Error 404: Tiger Not Found Hoodie</h3>
-            <p class="text-xs text-slate-300">Dark-mode pullover hoodie with retro terminal 404 badge &amp; tiger stripe sleeve hit.</p>
-            <div class="flex gap-1.5 pt-1 text-[10px] font-bold text-slate-300">
-              <span class="rounded border border-slate-700 px-2 py-0.5">M</span>
-              <span class="rounded border border-slate-700 px-2 py-0.5">L</span>
-              <span class="rounded border border-slate-700 px-2 py-0.5">XL</span>
-              <span class="rounded border border-slate-700 px-2 py-0.5">2XL</span>
+          <div class="space-y-3">
+            <div class="aspect-square overflow-hidden rounded-xl border border-slate-800 bg-black">
+              <img id="shopImgHoodie" src="images/mockup-hoodie-hero.jpg" alt="Cyber Tiger Hoodie Mockup" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-shop-target="shopImgHoodie" data-shop-src="images/mockup-hoodie-hero.jpg" class="shop-thumb flex-1 rounded-lg border border-orange-400 bg-orange-500/10 py-1 text-[10px] font-bold text-orange-200">Hero Cyber Tiger</button>
+              <button type="button" data-shop-target="shopImgHoodie" data-shop-src="images/mockup-hoodie-404.jpg" class="shop-thumb flex-1 rounded-lg border border-slate-700 bg-black/70 py-1 text-[10px] font-bold text-red-300">404 Shadow Badge</button>
+            </div>
+            <div>
+              <span class="inline-block rounded-full bg-orange-500/15 px-2.5 py-0.5 text-[11px] font-bold text-orange-300">POD Hoodies • 2 Concepts</span>
+              <h3 class="mt-1.5 text-lg font-bold text-white">Ice &amp; Fire / 404 Pullover Hoodies</h3>
+              <p class="mt-1 text-xs text-slate-300">Obsidian pullover fleece with full chest art—single front placement keeps POD costs low and crisp.</p>
+              <div class="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-300">
+                <span class="rounded border border-slate-700 px-2 py-0.5">S</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">M</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">L</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">XL</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">2XL</span>
+                <span class="rounded border border-slate-700 px-2 py-0.5">3XL</span>
+                <span class="rounded border border-orange-400/50 bg-orange-500/10 px-2 py-0.5 text-orange-200">4XL</span>
+              </div>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-2">
-            <span class="text-base font-black text-orange-300">POD Ready</span>
-            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-orange-400/40 bg-orange-500/10 px-3.5 py-1.5 text-xs font-bold text-orange-200 hover:bg-orange-500/20">Notify / Ko-fi ↗</a>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-sm font-black text-orange-300">Mockup Ready</span>
+            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-orange-400/40 bg-orange-500/10 px-3.5 py-1.5 text-xs font-bold text-orange-200 hover:bg-orange-500/20">Pre-Order / Ko-fi ↗</a>
           </div>
         </div>
 
+        <!-- Product 3: PEEKBRAIN [SHAWN] Matte Black Mug -->
         <div class="glass-panel tiger-border-glow flex flex-col justify-between rounded-2xl p-5 space-y-4">
-          <div class="space-y-2">
-            <span class="inline-block rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">Mug / Stickers • Slot Ready</span>
-            <h3 class="text-lg font-bold text-white">PEEKBRAIN [SHAWN] Mug &amp; Decal</h3>
-            <p class="text-xs text-slate-300">11oz black ceramic mug + die-cut cyber tiger eye sticker pack.</p>
+          <div class="space-y-3">
+            <div class="aspect-square overflow-hidden rounded-xl border border-slate-800 bg-black">
+              <img src="images/mockup-mug-peekbrain.jpg" alt="PEEKBRAIN SHAWN Mug Mockup" class="h-full w-full object-cover" />
+            </div>
+            <div>
+              <span class="inline-block rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">POD Mug • 11oz Ceramic</span>
+              <h3 class="mt-1.5 text-lg font-bold text-white">PEEKBRAIN [SHAWN] Black Mug</h3>
+              <p class="mt-1 text-xs text-slate-300">Matte black ceramic mug paired with the glowing ice-blue cyber tiger emblem.</p>
+            </div>
           </div>
-          <div class="flex items-center justify-between pt-2">
-            <span class="text-base font-black text-sky-300">POD Ready</span>
-            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sky-400/40 bg-sky-500/10 px-3.5 py-1.5 text-xs font-bold text-sky-200 hover:bg-sky-500/20">Notify / Ko-fi ↗</a>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-sm font-black text-sky-300">Mockup Ready</span>
+            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sky-400/40 bg-sky-500/10 px-3.5 py-1.5 text-xs font-bold text-sky-200 hover:bg-sky-500/20">Pre-Order / Ko-fi ↗</a>
+          </div>
+        </div>
+
+        <!-- Product 4: Dual Die-Cut Sticker Pack (Inner Fold Edition) -->
+        <div class="glass-panel tiger-border-glow flex flex-col justify-between rounded-2xl p-5 space-y-4">
+          <div class="space-y-3">
+            <div class="aspect-square overflow-hidden rounded-xl border border-slate-800 bg-black">
+              <img src="images/mockup-stickers-dual.jpg" alt="Dual Tiger Sticker Pack Mockup" class="h-full w-full object-cover" />
+            </div>
+            <div>
+              <span class="inline-block rounded-full bg-red-500/15 px-2.5 py-0.5 text-[11px] font-bold text-red-300">Stickers • Inner Fold Pack</span>
+              <h3 class="mt-1.5 text-lg font-bold text-white">Dual Tiger Die-Cut Vinyl Pack</h3>
+              <p class="mt-1 text-xs text-slate-300">Both sides of the legend together: the Ice &amp; Fire Cyber Tiger + the crimson 404 Not Found shadow badge.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-sm font-black text-red-300">Mockup Ready</span>
+            <a href="https://ko-fi.com/bluetiger404" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-red-400/40 bg-red-500/10 px-3.5 py-1.5 text-xs font-bold text-red-200 hover:bg-red-500/20">Pre-Order / Ko-fi ↗</a>
           </div>
         </div>
       </div>
 
       <div class="glass-panel rounded-2xl p-5 space-y-3">
-        <h3 class="text-base font-bold text-white">Connect Live Print-on-Demand &amp; Payments (When Ready)</h3>
-        <p class="text-xs leading-relaxed text-slate-300">Since this site runs as static HTML on Cloudflare Pages, you can wire up real t-shirt orders with zero monthly fees using:</p>
+        <h3 class="text-base font-bold text-white">POD Placement &amp; Pricing Note (Shoulder / Sleeve Badges)</h3>
+        <p class="text-xs leading-relaxed text-slate-300">On services like <strong>Printful</strong> and <strong>Printify</strong>, <strong>1 front print is included</strong> in the base price. Adding a <strong>sleeve/shoulder badge</strong> adds about <strong>$2.20–$2.95 per unit</strong> (or ~$5.25–$6.25 for a full back print)—so keeping the <strong>404 badge as its own single-front shirt/hoodie</strong> or a <strong>left-chest pocket badge</strong> is usually the simplest and cheapest way to launch.</p>
         <div class="grid gap-3 sm:grid-cols-3 text-xs">
-          <a href="https://www.printful.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-800 bg-black/60 p-3 hover:border-cyan-400"><strong class="block text-cyan-300">Printful / Printify ↗</strong><span class="text-slate-400">Prints &amp; ships shirts on demand when an order hits.</span></a>
+          <a href="https://www.printful.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-800 bg-black/60 p-3 hover:border-cyan-400"><strong class="block text-cyan-300">Printful / Printify ↗</strong><span class="text-slate-400">Prints &amp; ships on demand with zero inventory.</span></a>
           <a href="https://fourthwall.com/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-800 bg-black/60 p-3 hover:border-orange-400"><strong class="block text-orange-300">Fourthwall ↗</strong><span class="text-slate-400">Free creator merch storefront with built-in POD.</span></a>
           <a href="https://stripe.com/payments/payment-links" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-800 bg-black/60 p-3 hover:border-sky-400"><strong class="block text-sky-300">Stripe Payment Links ↗</strong><span class="text-slate-400">Drop a buy URL directly onto any button above.</span></a>
         </div>
       </div>
     </section>
 
-    
     <!-- ==================== GOOD LOOKING OUT VIEW (PUBLIC) ==================== -->
     <section id="view-glo" class="view-section hidden space-y-6">
       <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -1750,6 +1912,12 @@
           [493.88,1],[440.00,0.5],[493.88,0.5],[392.00,1],[493.88,1],[440.00,0.5],[493.88,0.5],[392.00,1],
           [493.88,1],[440.00,0.5],[493.88,0.5],[392.00,1],[659.25,1],[587.33,0.5],[659.25,0.5],[523.25,1]
         ],
+        sugarplum: [
+          [783.99,0.5],[659.25,0.5],[783.99,1],[739.99,1],[622.25,0.5],[659.25,1.5],
+          [587.33,0.5],[587.33,0.5],[587.33,1],[554.37,0.5],[554.37,0.5],[554.37,1],
+          [523.25,0.5],[523.25,0.5],[523.25,1],[493.88,0.5],[659.25,0.5],[523.25,0.5],[659.25,0.5],
+          [493.88,2],[783.99,0.5],[659.25,0.5],[783.99,1],[987.77,1],[932.33,1],[783.99,2]
+        ],
         tiger: [
           [261.63,1],[311.13,1],[392.00,1],[523.25,1],[466.16,1],[392.00,1],[311.13,1],[349.23,1],
           [261.63,1],[311.13,1],[392.00,1],[587.33,1],[523.25,2],[392.00,2]
@@ -1904,47 +2072,213 @@
         });
       });
 
-      document.getElementById('altFeetInput').addEventListener('input', e => {
-        const ft = parseInt(e.target.value, 10) || 0;
-        document.getElementById('altFeetVal').textContent = ft.toLocaleString();
-        document.getElementById('altBoilTime').textContent = ft >= 6500 ? '3 min' : '1 min';
-        const extra = Math.max(0, Math.ceil((ft - 1000) / 1000));
-        document.getElementById('altCanBoil').textContent = (10 + (ft > 1000 ? extra : 0)) + ' min';
-      });
+      // ==================== ALL-IN-ONE CURRENCY & UNIT CONVERTER ====================
+      const CONV_DEFS = {
+        currency: {
+          note: 'Offline reference FX rates (1 USD base) — verify live rates before transactions.',
+          units: { USD: 1, EUR: 0.92, GBP: 0.79, CAD: 1.40, MXN: 20.1, JPY: 152, AUD: 1.54 },
+          defFrom: 'USD', defTo: 'EUR'
+        },
+        length: {
+          note: 'Exact length conversions (meter base).',
+          units: { 'in': 0.0254, 'ft': 0.3048, 'yd': 0.9144, 'mi': 1609.344, 'mm': 0.001, 'cm': 0.01, 'm': 1, 'km': 1000 },
+          defFrom: 'mi', defTo: 'km'
+        },
+        weight: {
+          note: 'Exact mass/weight conversions (gram base).',
+          units: { 'oz': 28.3495, 'lb': 453.592, 'g': 1, 'kg': 1000 },
+          defFrom: 'lb', defTo: 'kg'
+        },
+        temp: {
+          note: 'Fahrenheit / Celsius / Kelvin.',
+          units: { '°F': 'F', '°C': 'C', 'K': 'K' },
+          defFrom: '°F', defTo: '°C'
+        },
+        volume: {
+          note: 'US liquid volume & metric liters (liter base).',
+          units: { 'tsp': 0.00492892, 'tbsp': 0.0147868, 'fl oz': 0.0295735, 'cup': 0.236588, 'pt': 0.473176, 'qt': 0.946353, 'gal': 3.78541, 'mL': 0.001, 'L': 1 },
+          defFrom: 'gal', defTo: 'L'
+        },
+        speed: {
+          note: 'Speed conversions (m/s base).',
+          units: { 'mph': 0.44704, 'km/h': 0.277778, 'knots': 0.514444, 'm/s': 1 },
+          defFrom: 'mph', defTo: 'km/h'
+        }
+      };
 
-      let pomoSeconds = 1500;
-      let pomoInterval = null;
-      function renderPomo() {
-        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
-        const sec = String(pomoSeconds % 60).padStart(2, '0');
-        document.getElementById('pomoDisplay').textContent = m + ':' + sec;
+      function populateConvUnits() {
+        const cat = document.getElementById('convCategory').value;
+        const cfg = CONV_DEFS[cat];
+        const fSel = document.getElementById('convFrom');
+        const tSel = document.getElementById('convTo');
+        const opts = Object.keys(cfg.units).map(u => `<option value="${u}">${u}</option>`).join('');
+        fSel.innerHTML = opts;
+        tSel.innerHTML = opts;
+        fSel.value = cfg.defFrom;
+        tSel.value = cfg.defTo;
+        document.getElementById('convNote').textContent = cfg.note;
+        runConversion();
       }
-      document.getElementById('pomoStartBtn').addEventListener('click', () => {
-        if (pomoInterval) {
-          clearInterval(pomoInterval);
-          pomoInterval = null;
-          document.getElementById('pomoStartBtn').textContent = 'Start';
+
+      function runConversion() {
+        const cat = document.getElementById('convCategory').value;
+        const val = parseFloat(document.getElementById('convVal').value);
+        const f = document.getElementById('convFrom').value;
+        const t = document.getElementById('convTo').value;
+        const out = document.getElementById('convResult');
+        if (isNaN(val)) { out.textContent = '--'; return; }
+        let res = 0;
+        if (cat === 'temp') {
+          let c = f === '°F' ? (val - 32) * 5 / 9 : f === 'K' ? val - 273.15 : val;
+          res = t === '°F' ? c * 9 / 5 + 32 : t === 'K' ? c + 273.15 : c;
+        } else if (cat === 'currency') {
+          const usd = val / CONV_DEFS.currency.units[f];
+          res = usd * CONV_DEFS.currency.units[t];
+        } else {
+          const base = val * CONV_DEFS[cat].units[f];
+          res = base / CONV_DEFS[cat].units[t];
+        }
+        const digits = cat === 'currency' ? 2 : Math.abs(res) < 1 ? 4 : 2;
+        out.textContent = res.toLocaleString(undefined, { maximumFractionDigits: digits, minimumFractionDigits: cat === 'currency' ? 2 : 0 }) + ' ' + t;
+      }
+
+      document.getElementById('convCategory').addEventListener('change', populateConvUnits);
+      document.getElementById('convVal').addEventListener('input', runConversion);
+      document.getElementById('convFrom').addEventListener('change', runConversion);
+      document.getElementById('convTo').addEventListener('change', runConversion);
+      document.getElementById('convSwapBtn').addEventListener('click', () => {
+        const fSel = document.getElementById('convFrom');
+        const tSel = document.getElementById('convTo');
+        const tmp = fSel.value; fSel.value = tSel.value; tSel.value = tmp;
+        runConversion();
+      });
+      populateConvUnits();
+
+      // ==================== 4x INDEPENDENT BEVELED COUNTDOWN TIMERS ====================
+      const timers = [0, 1, 2, 3].map(() => ({ remaining: 0, initial: 0, interval: null }));
+      let activeTimerIdx = 0;
+
+      function fmtTimer(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const h = String(Math.floor(s / 3600)).padStart(2, '0');
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const r = String(s % 60).padStart(2, '0');
+        return h + ':' + m + ':' + r;
+      }
+
+      function renderTimer(i) {
+        const el = document.getElementById('timerDisp' + i);
+        if (el) el.textContent = fmtTimer(timers[i].remaining);
+        const btn = document.querySelector(`[data-timer-toggle="${i}"]`);
+        if (btn) btn.textContent = timers[i].interval ? 'Pause' : 'Start';
+      }
+
+      function startTimer(i) {
+        if (timers[i].interval) return;
+        if (timers[i].remaining <= 0) {
+          openTimerModal(i);
           return;
         }
-        document.getElementById('pomoStartBtn').textContent = 'Pause';
-        pomoInterval = setInterval(() => {
-          if (pomoSeconds > 0) {
-            pomoSeconds--;
-            renderPomo();
-          } else {
-            clearInterval(pomoInterval);
-            pomoInterval = null;
-            document.getElementById('pomoStartBtn').textContent = 'Start';
-            showToast('Focus sprint complete!');
+        timers[i].interval = setInterval(() => {
+          timers[i].remaining--;
+          if (timers[i].remaining <= 0) {
+            timers[i].remaining = 0;
+            clearInterval(timers[i].interval);
+            timers[i].interval = null;
+            showToast('Timer ' + (i + 1) + ' complete!');
+            try { playSingleTone(880, 'sine', 0.35); setTimeout(() => playSingleTone(1174.66, 'sine', 0.45), 280); } catch (err) {}
           }
+          renderTimer(i);
         }, 1000);
+        renderTimer(i);
+      }
+
+      function pauseTimer(i) {
+        if (timers[i].interval) {
+          clearInterval(timers[i].interval);
+          timers[i].interval = null;
+        }
+        renderTimer(i);
+      }
+
+      function openTimerModal(i) {
+        activeTimerIdx = i;
+        document.getElementById('timerModalTitle').textContent = 'Set Timer ' + (i + 1);
+        const cur = timers[i].remaining || 300;
+        document.getElementById('tmHours').value = Math.floor(cur / 3600);
+        document.getElementById('tmMins').value = Math.floor((cur % 3600) / 60);
+        document.getElementById('tmSecs').value = cur % 60;
+        const modal = document.getElementById('timerModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeTimerModal() {
+        const modal = document.getElementById('timerModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function applyTimerModal(autoStart) {
+        const h = Math.max(0, parseInt(document.getElementById('tmHours').value, 10) || 0);
+        const m = Math.max(0, parseInt(document.getElementById('tmMins').value, 10) || 0);
+        const s = Math.max(0, parseInt(document.getElementById('tmSecs').value, 10) || 0);
+        const total = h * 3600 + m * 60 + s;
+        pauseTimer(activeTimerIdx);
+        timers[activeTimerIdx].initial = total;
+        timers[activeTimerIdx].remaining = total;
+        renderTimer(activeTimerIdx);
+        closeTimerModal();
+        if (autoStart && total > 0) startTimer(activeTimerIdx);
+      }
+
+      document.getElementById('timerDeck').addEventListener('click', e => {
+        const openBtn = e.target.closest('[data-timer-open]');
+        if (openBtn) { openTimerModal(parseInt(openBtn.dataset.timerOpen, 10)); return; }
+        const togBtn = e.target.closest('[data-timer-toggle]');
+        if (togBtn) {
+          const idx = parseInt(togBtn.dataset.timerToggle, 10);
+          if (timers[idx].interval) pauseTimer(idx); else startTimer(idx);
+          return;
+        }
+        const rstBtn = e.target.closest('[data-timer-reset]');
+        if (rstBtn) {
+          const idx = parseInt(rstBtn.dataset.timerReset, 10);
+          pauseTimer(idx);
+          timers[idx].remaining = timers[idx].initial;
+          renderTimer(idx);
+        }
       });
-      document.getElementById('pomoResetBtn').addEventListener('click', () => {
-        clearInterval(pomoInterval);
-        pomoInterval = null;
-        pomoSeconds = 1500;
-        document.getElementById('pomoStartBtn').textContent = 'Start';
-        renderPomo();
+
+      document.getElementById('stopAllTimersBtn').addEventListener('click', () => {
+        timers.forEach((t, i) => { pauseTimer(i); t.remaining = 0; t.initial = 0; renderTimer(i); });
+        showToast('All 4 timers reset');
+      });
+      document.getElementById('timerModalClose').addEventListener('click', closeTimerModal);
+      document.getElementById('timerModalSave').addEventListener('click', () => applyTimerModal(false));
+      document.getElementById('timerModalStart').addEventListener('click', () => applyTimerModal(true));
+      document.querySelectorAll('.timer-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = parseInt(btn.dataset.tpreset, 10);
+          document.getElementById('tmHours').value = Math.floor(sec / 3600);
+          document.getElementById('tmMins').value = Math.floor((sec % 3600) / 60);
+          document.getElementById('tmSecs').value = sec % 60;
+        });
+      });
+
+      // Shop Mockup Thumbnail Switcher
+      document.querySelectorAll('.shop-thumb').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.shopTarget);
+          if (target) target.src = btn.dataset.shopSrc;
+          const group = btn.parentElement.querySelectorAll('.shop-thumb');
+          group.forEach(b => {
+            b.classList.remove('border-cyan-400', 'border-orange-400', 'bg-cyan-500/10', 'bg-orange-500/10');
+            b.classList.add('border-slate-700', 'bg-black/70');
+          });
+          btn.classList.remove('border-slate-700', 'bg-black/70');
+          btn.classList.add('border-cyan-400', 'bg-cyan-500/10');
+        });
       });
 
             // ==================== WATCH LIVE CLOCK + EXTRA TOYS ====================
