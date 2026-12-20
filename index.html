@@ -169,6 +169,7 @@
         <button type="button" data-nav="owner" class="owner-only hidden nav-btn rounded-lg border border-orange-500/40 bg-orange-500/10 px-2.5 py-1.5 text-xs font-bold text-orange-300 transition hover:bg-orange-500/20">Owner Hub</button>
         <button type="button" data-nav="projects" class="owner-only hidden nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-orange-200 transition hover:text-orange-100">Agentic</button>
         <button type="button" data-nav="diary" class="owner-only hidden nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-orange-200 transition hover:text-orange-100">Diary</button>
+        <button type="button" data-nav="rcx" class="owner-only hidden nav-btn rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-orange-200 transition hover:text-orange-100">RCX</button>
         <button type="button" id="siteModeToggle" class="ml-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-200 transition hover:bg-cyan-500/20" title="Switch between Guest/Public and Owner view (UI preview)">Public</button>
       </nav>
 
@@ -207,6 +208,7 @@
         <button type="button" data-nav="owner" class="owner-only hidden col-span-2 nav-btn rounded-lg border border-orange-500/50 bg-orange-500/15 px-3 py-2 text-left text-sm font-bold text-orange-300">Owner Hub (Private)</button>
         <button type="button" data-nav="projects" class="owner-only hidden nav-btn rounded-lg border border-orange-500/30 px-3 py-2 text-left text-sm font-medium text-orange-200">Agentic Hub</button>
         <button type="button" data-nav="diary" class="owner-only hidden nav-btn rounded-lg border border-orange-500/30 px-3 py-2 text-left text-sm font-medium text-orange-200">Diary</button>
+        <button type="button" data-nav="rcx" class="owner-only hidden col-span-2 nav-btn rounded-lg border border-orange-500/30 px-3 py-2 text-left text-sm font-medium text-orange-200">RCX</button>
       </div>
     </div>
   </header>
@@ -1319,6 +1321,40 @@
           <h3 class="text-base font-bold text-white">Before Putting Sensitive Data Here</h3>
           <p class="text-xs leading-relaxed text-slate-300">A client-side toggle hides Owner pages visually, not from someone viewing page source. Before adding real private notes or admin actions, enable <strong>Cloudflare Access (Zero Trust free tier)</strong> on a separate <code class="text-cyan-300">/owner</code> or <code class="text-cyan-300">admin.</code> subdomain so Cloudflare verifies your login before serving a single byte.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== RCX VIEW (OWNER-ONLY BACKDOOR PAGE) ==================== -->
+    <section id="view-rcx" class="view-section hidden space-y-6">
+      <div class="space-y-2 text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-orange-400/40 bg-orange-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-orange-300">Owner View • Backdoor Page</span>
+        <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <span class="tiger-gradient-text">RCX</span>
+        </h2>
+      </div>
+
+      <div class="glass-panel relative overflow-hidden rounded-3xl border border-cyan-500/20 bg-[#030508] px-3 py-6 sm:px-8 sm:py-10">
+        <div class="relative mx-auto max-w-4xl">
+          <img
+            src="images/rcx-banner.png"
+            alt="RCX RailCrew Xpress banner with red 404 Not Found circle stamp"
+            class="block h-auto w-full select-none"
+          />
+          <img
+            src="images/rcx-badge-icefire.jpg"
+            alt="Floating Bluetiger 404 Ice and Fire emblem"
+            class="blend-black float-a pointer-events-none absolute left-[4%] top-[3%] w-[24%] min-w-[78px] max-w-[230px] rounded-full object-cover shadow-[0_0_28px_rgba(56,189,248,0.35)] ring-1 ring-cyan-400/35"
+          />
+        </div>
+      </div>
+
+      <div class="glass-panel mx-auto max-w-3xl rounded-2xl p-6 text-center space-y-2">
+        <p class="text-base font-medium text-slate-200 sm:text-lg">
+          This is Bluetiger's RCX page for certain projects.
+        </p>
+        <p class="text-xs text-slate-400">
+          Accessible from the Owner menu for now &mdash; project links and tools will be added here later.
+        </p>
       </div>
     </section>
 
@@ -2647,7 +2683,7 @@
         try { localStorage.setItem('bluetiger404_mode', isOwnerMode ? 'owner' : 'public'); } catch (e) {}
         applySiteMode();
         if (!isOwnerMode) {
-          const activeOwner = ['owner', 'projects', 'diary'].some(id => {
+          const activeOwner = ['owner', 'projects', 'diary', 'rcx'].some(id => {
             const el = document.getElementById('view-' + id);
             return el && !el.classList.contains('hidden');
           });
